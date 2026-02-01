@@ -1,0 +1,157 @@
+# Binários compilados
+*.exe
+*.exe~
+*.dll
+*.so
+*.so.*
+*.dylib
+*.o
+*.a
+*.out
+
+# Diretórios de build
+/bin/
+/dist/
+/build/
+output/
+
+# Executáveis do projeto
+emailgo
+emailgo.exe
+
+# Dependências do Go
+vendor/
+go.sum.tmp
+go.mod.tidy
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE - VSCode
+.vscode/
+*.code-workspace
+
+# IDE - GoLand / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# IDE - Sublime
+*.sublime-project
+*.sublime-workspace
+
+# IDE - Vim
+.vim/
+*.swp
+*.swo
+*~
+
+# IDE - Emacs
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Arquivos de configuração local
+config.local.yaml
+config.local.yml
+config.local.json
+
+# Logs
+*.log
+logs/
+log/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testes
+coverage/
+*.out
+coverage.html
+*.coverprofile
+
+# Arquivos temporários
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Sistema de versionamento local
+.git-credentials
+
+# Arquivos gerados
+*.gen.go
+*_gen.go
+mock_*.go
+
+# LSP / Language Server
+.gopls/
+
+# Ferramentas de debug
+*.prof
+*.pprof
+
+# Dependências de testes
+testdata/
+
+# Arquivos de build específicos
+*.a
+*.o
+*.so
+
+# Arquivos de profiling
+*.prof
+cpu.prof
+mem.prof
+
+# Air - Live reload para desenvolvimento
+tmp/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Certificados e chaves (SEGURANÇA!)
+*.pem
+*.key
+*.crt
+*.cert
+private.key
+*.p12
+*.pfx
+
+# Arquivos sensíveis
+secrets.yaml
+secrets.yml
+secrets.json
+.env.secret
+
+# Compilação cross-platform
+*.test
+*.out
