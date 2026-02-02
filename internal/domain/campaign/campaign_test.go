@@ -1,9 +1,16 @@
 package campaign
 
-import "testing"
+import (
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+)
 
 
 func TestNewCampaign(t *testing.T) {
+	assert := assert.New(t)
+
 	contacts := []Contact{
 		*NewContact("John Doe", "john@example.com"),
 		*NewContact("Jane Smith", "jane@example.com"),
@@ -11,19 +18,9 @@ func TestNewCampaign(t *testing.T) {
 
 	campaign := NewCampaign("New Product Launch", "Check out our new product!", contacts)
 
-	if campaign.Subject != "New Product Launch" {
-		t.Errorf("expected subject to be 'New Product Launch', got '%s'", campaign.Subject)
-	}
-
-	if campaign.Content != "Check out our new product!" {
-		t.Errorf("expected content to be 'Check out our new product!', got '%s'", campaign.Content)
-	}
-
-	if len(campaign.Contacts) != 2 {
-		t.Errorf("expected 2 contacts, got %d", len(campaign.Contacts))
-	}
-
-	if campaign.CreatedAt.IsZero() {
-		t.Error("expected CreatedAt to be set, but it is zero", )
-	}
+	assert.NotEmpty(campaign.ID, "expected campaign ID to be set")
+	assert.Equal("New Product Launch", campaign.Subject, "expected subject to match")
+	assert.Equal("Check out our new product!", campaign.Content, "expected content to match")
+	assert.Equal(2, len(campaign.Contacts), "expected number of contacts to match")
+	assert.WithinDuration(campaign.CreatedAt, time.Now(), time.Second, "expected CreatedAt to be recent")
 }
