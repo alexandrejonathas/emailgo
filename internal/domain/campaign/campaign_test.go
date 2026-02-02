@@ -24,6 +24,6 @@ func TestNewCampaign(t *testing.T) {
 	}
 
 	if campaign.CreatedAt.IsZero() {
-		t.Error("expected CreatedAt to be set, but it is zero")
+		t.Error("expected CreatedAt to be set, but it is zero", )
 	}
 }
