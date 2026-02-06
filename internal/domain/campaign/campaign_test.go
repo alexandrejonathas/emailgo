@@ -8,14 +8,42 @@ import (
 )
 
 var (
+	
+	contact1, _	= NewContact("John Doe", "john@example.com")
+	contact2, _ = NewContact("Jane Smith", "jane@example.com")
+	
 	contacts = []Contact{
-		*NewContact("John Doe", "john@example.com"),
-		*NewContact("Jane Smith", "jane@example.com"),
+		*contact1,
+		*contact2,
 	}
 
 	campaign, _ = NewCampaign("New Product Launch", "Check out our new product!", contacts)
 )
 
+func Test_NewContact_CreateContact(t *testing.T) {
+	assert := assert.New(t)
+
+	contact, _ := NewContact("John Doe", "john@example.com")
+
+	assert.Equal("John Doe", contact.Name, "expected contact name to match")
+	assert.Equal("john@example.com", contact.Email, "expected contact email to match")
+}
+
+func Test_NewContact_EmptyName_ReturnsError(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewContact("", "john@example.com")
+	assert.NotNil(err, "expected error when name is empty")
+	assert.EqualError(err, "Name must not be blank")
+}
+
+func Test_NewContact_EmptyEmail_ReturnsError(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewContact("John Doe", "")
+	assert.NotNil(err, "expected error when email is empty")
+	assert.EqualError(err, "Email must not be blank")
+}
 
 func Test_NewCampaign_CreateCampaign(t *testing.T) {
 	assert := assert.New(t)

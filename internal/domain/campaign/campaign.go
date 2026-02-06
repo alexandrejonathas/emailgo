@@ -12,11 +12,20 @@ type Contact struct {
 	Email string
 }
 
-func NewContact(name, email string) *Contact {
+func NewContact(name, email string) (*Contact, error) {
+
+	if name == "" {
+		return nil, errors.New("Name must not be blank")
+	}
+
+	if email == "" {
+		return nil, errors.New("Email must not be blank")
+	}
+
 	return &Contact{
 		Name:  name,
 		Email: email,
-	}
+	}, nil
 }
 
 type Campaign struct {
