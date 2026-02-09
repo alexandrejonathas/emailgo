@@ -13,22 +13,20 @@ type MockRepository struct{
 	mock.Mock
 }
 
-var (
-	request = contracts.NewCampaignRequest{
-		Subject: "New Campaign",
-		Content: "This is the content of the campaign.",
-		Contacts: []contracts.NewContactRequest{
-			{Name: "John Doe", Email: "john@example.com"},
-		},
-	}	
-)
-
 func (m *MockRepository) Save(campaign *Campaign) error {
 	args := m.Called(campaign)
 	return args.Error(0)
 }
 
 func Test_Create_Save_Campaign(t *testing.T) {
+
+	request := contracts.NewCampaignRequest{
+		Subject: "New Campaign",
+		Content: "This is the content of the campaign.",
+		Contacts: []contracts.NewContactRequest{
+			{Name: "John Doe", Email: "john@example.com"},
+		},
+	}
 
 	RepositoryMock := new(MockRepository)
 
@@ -56,7 +54,13 @@ func Test_Create_Save_Campaign(t *testing.T) {
 }
 
 func Test_Create_Save_Campaign_With_Error(t *testing.T) {
-	request.Subject = ""
+	request := contracts.NewCampaignRequest{
+		Subject: "",
+		Content: "This is the content of the campaign.",
+		Contacts: []contracts.NewContactRequest{
+			{Name: "John Doe", Email: "john@example.com"},
+		},
+	}
 
 	service := Service{}
 
@@ -69,7 +73,15 @@ func Test_Create_Save_Campaign_With_Error(t *testing.T) {
 }
 
 func Test_Create_Save_Campaign_With_Database_Error(t *testing.T) {
-	
+
+	request := contracts.NewCampaignRequest{
+		Subject: "New Campaign",
+		Content: "This is the content of the campaign.",
+		Contacts: []contracts.NewContactRequest{
+			{Name: "John Doe", Email: "john@example.com"},
+		},
+	}
+
 	RepositoryMock := new(MockRepository)
 	RepositoryMock.On("Save", mock.Anything).Return(errors.New("error to save database"))
 

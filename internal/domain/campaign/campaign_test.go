@@ -34,7 +34,7 @@ func Test_NewContact_EmptyName_ReturnsError(t *testing.T) {
 
 	_, err := NewContact("", "john@example.com")
 	assert.NotNil(err, "expected error when name is empty")
-	assert.EqualError(err, "Name must not be blank")
+	assert.EqualError(err, "Name is required")
 }
 
 func Test_NewContact_EmptyEmail_ReturnsError(t *testing.T) {
@@ -42,7 +42,7 @@ func Test_NewContact_EmptyEmail_ReturnsError(t *testing.T) {
 
 	_, err := NewContact("John Doe", "")
 	assert.NotNil(err, "expected error when email is empty")
-	assert.EqualError(err, "Email must not be blank")
+	assert.EqualError(err, "Email is required")
 }
 
 func Test_NewCampaign_CreateCampaign(t *testing.T) {
@@ -73,7 +73,7 @@ func Test_NewCampaign_EmptySubject_ReturnsError(t *testing.T) {
 
 	_, err := NewCampaign("", "Content", contacts)
 	assert.NotNil(err, "expected error when subject is empty")
-	assert.EqualError(err, "Subject must not be blank")
+	assert.EqualError(err, "Subject is required")
 }
 
 func Test_NewCampaign_EmptyContent_ReturnsError(t *testing.T) {
@@ -81,7 +81,7 @@ func Test_NewCampaign_EmptyContent_ReturnsError(t *testing.T) {
 
 	_, err := NewCampaign("Subject", "", contacts)
 	assert.NotNil(err, "expected error when content is empty")
-	assert.EqualError(err, "Content must not be blank")
+	assert.EqualError(err, "Content is required")
 }
 
 func Test_NewCampaign_EmptyContacts_ReturnsError(t *testing.T) {
@@ -89,5 +89,5 @@ func Test_NewCampaign_EmptyContacts_ReturnsError(t *testing.T) {
 
 	_, err := NewCampaign("Subject", "Content", []Contact{})
 	assert.NotNil(err, "expected error when contacts list is empty")
-	assert.EqualError(err, "At least one contact is required")
+	assert.EqualError(err, "Contacts the minimum length is 1")
 }

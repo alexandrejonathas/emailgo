@@ -1,60 +1,54 @@
 package campaign
 
 import (
-	"errors"
 	"time"
 
+	internalvalidators "github.com/alexandrejonathas/emailgo/internal/internal-validators"
 	"github.com/google/uuid"
 )
 
 type Contact struct {
 	Name  string `validate:"required"`
-	Email string `validate:"email,required"`
+	Email string `validate:"required,email"`
 }
 
 func NewContact(name, email string) (*Contact, error) {
 
-	if name == "" {
-		return nil, errors.New("Name must not be blank")
-	}
-
-	if email == "" {
-		return nil, errors.New("Email must not be blank")
-	}
-
-	return &Contact{
+	contact := &Contact{
 		Name:  name,
 		Email: email,
-	}, nil
+	}
+
+	err := internalvalidators.ValidateStruct(contact)
+	if err != nil {
+		return nil, err
+	}
+
+	return contact, nil
 }
 
 type Campaign struct {
-	ID          string `validate:"uuid4,required"`
-	Subject     string `validate:"min=5,max=100,required"`
-	Content     string `validate:"min=5,max=1024,required"`
-	Contacts 	[]Contact `validate:"min=1,dive,required"`
+	ID          string `validate:"required,uuid4"`
+	Subject     string `validate:"required,min=5,max=100"`
+	Content     string `validate:"required,min=5,max=1024"`
+	Contacts 	[]Contact `validate:"required,min=1,dive"`
 	CreatedAt   time.Time `validate:"required"`
 }
 
 func NewCampaign(subject, content string, contacts []Contact) (*Campaign, error) {
-	
-	if subject == "" {
-		return nil, errors.New("Subject must not be blank")
-	}
 
-	if content == "" {
-		return nil, errors.New("Content must not be blank")
-	}
-
-	if len(contacts) == 0 {
-		return nil, errors.New("At least one contact is required")
-	}
-	
-	return &Campaign{
+	campaign := &Campaign{
 		ID:        uuid.NewString(),
 		Subject:   subject,
 		Content:   content,
 		Contacts:  contacts,
 		CreatedAt: time.Now(),
-	}, nil
+	}
+
+	err := internalvalidators.ValidateStruct(campaign)
+	if err != nil {
+		return nil, err
+	}
+
+	return campaign, nil
 }
