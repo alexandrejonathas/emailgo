@@ -8,8 +8,8 @@ import (
 )
 
 type Contact struct {
-	Name  string
-	Email string
+	Name  string `validate:"required"`
+	Email string `validate:"email,required"`
 }
 
 func NewContact(name, email string) (*Contact, error) {
@@ -29,11 +29,11 @@ func NewContact(name, email string) (*Contact, error) {
 }
 
 type Campaign struct {
-	ID          string
-	Subject     string
-	Content     string
-	Contacts 	[]Contact
-	CreatedAt   time.Time
+	ID          string `validate:"uuid4,required"`
+	Subject     string `validate:"min=5,max=100,required"`
+	Content     string `validate:"min=5,max=1024,required"`
+	Contacts 	[]Contact `validate:"min=1,dive,required"`
+	CreatedAt   time.Time `validate:"required"`
 }
 
 func NewCampaign(subject, content string, contacts []Contact) (*Campaign, error) {
