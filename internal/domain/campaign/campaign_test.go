@@ -4,20 +4,23 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jaswdr/faker"
 	"github.com/stretchr/testify/assert"
 )
 
 var (
-	
+
 	contact1, _	= NewContact("John Doe", "john@example.com")
 	contact2, _ = NewContact("Jane Smith", "jane@example.com")
-	
+
 	contacts = []Contact{
 		*contact1,
 		*contact2,
 	}
 
 	campaign, _ = NewCampaign("New Product Launch", "Check out our new product!", contacts)
+
+	fakerData = faker.New()
 )
 
 func Test_NewContact_CreateContact(t *testing.T) {
@@ -83,6 +86,15 @@ func Test_NewCampaign_EmptyContent_ReturnsError(t *testing.T) {
 	assert.NotNil(err, "expected error when content is empty")
 	assert.EqualError(err, "Content is required")
 }
+
+func Test_NewCampaign_Content_Greater1024(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewCampaign("Subject", fakerData.Lorem().Text(1035), contacts)
+
+	assert.EqualError(err, "Content exceeds the maximum length of 1024")
+}
+
 
 func Test_NewCampaign_EmptyContacts_ReturnsError(t *testing.T) {
 	assert := assert.New(t)

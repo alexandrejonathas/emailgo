@@ -6,10 +6,6 @@ type Service struct {
 	repository Repository
 }
 
-func NewService(repository Repository) *Service {
-	return &Service{repository: repository}
-}
-
 func (s *Service) CreateCampaign(request contracts.NewCampaignRequest) (*Campaign, error) {
 	var contacts []Contact
 	for _, contactReq := range request.Contacts {
